@@ -1,0 +1,232 @@
+[
+  {
+    "id": 1,
+    "title": "Designing Calm Interfaces That Respect Attention",
+    "slug": "designing-calm-interfaces",
+    "excerpt": "How generous whitespace, restrained color palettes, and intentional typographic hierarchy help readers stay focused without sacrificing clarity.",
+    "category": "Design",
+    "tags": ["Typography", "UI Systems", "Minimalism"],
+    "author": {
+      "name": "Maya Lin",
+      "role": "Staff Product Designer",
+      "initials": "ML"
+    },
+    "date": "2026-12-14",
+    "readTime": 6,
+    "featured": true,
+    "coverVariant": "editorial-arch",
+    "content": [
+      "Most modern interfaces shout for attention. Floating banners, pulsing badges, and saturated buttons compete for every square inch of the viewport until the content itself feels like an afterthought.",
+      "Calm interfaces start from the opposite premise: every visual element has to earn its place on the screen. When color is reserved for meaningful actions and typography carries the hierarchy, readers scan faster and absorb more.",
+      "Start with a tight spacing scale and give paragraphs generous breathing room. Pair a readable body measure of 60 to 72 characters with comfortable line height between 1.55 and 1.7. You will often find that borders and drop shadows disappear naturally once alignment and whitespace do the heavy lifting.",
+      "Finally, audit motion and contrast with fresh eyes. Micro-interactions should orient the user after an action rather than entertain them. Quiet software ages well—and invites people back every day."
+    ]
+  },
+  {
+    "id": 2,
+    "title": "State Colocation Patterns for Maintainable React Apps",
+    "slug": "state-colocation-patterns",
+    "excerpt": "Why keeping state as close as possible to where it is used eliminates unnecessary re-renders, simplifies props, and makes refactoring painless.",
+    "category": "Engineering",
+    "tags": ["React", "Architecture", "State"],
+    "author": {
+      "name": "Arjun Mehta",
+      "role": "Frontend Engineer",
+      "initials": "AM"
+    },
+    "date": "2026-12-10",
+    "readTime": 7,
+    "featured": false,
+    "coverVariant": "concentric-grid",
+    "content": [
+      "It is tempting to hoist every piece of UI state into a global store or the top-level App component on day one. In practice, premature centralization creates wide blast radii whenever a small widget changes.",
+      "Colocation is simpler: store state inside the lowest component that needs to read or update it. If a search input only filters a list inside one feature, keep that query beside the list. If a card tracks its own hover tooltip, let the card own it.",
+      "When two siblings genuinely need to coordinate—such as a filter bar and a grid of post cards—lift the state just one level to their nearest common parent. Derive filtered lists and counts with useMemo instead of duplicating them in separate state variables.",
+      "Derived state cannot fall out of sync with its source of truth. Your components shrink, tests need fewer mocks, and future teammates can trace data flow in seconds."
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Measuring What Actually Makes a Web Page Feel Fast",
+    "slug": "measuring-perceived-performance",
+    "excerpt": "Beyond synthetic benchmarks: understanding Largest Contentful Paint, layout stability, and instant input feedback from a reader's perspective.",
+    "category": "Performance",
+    "tags": ["Core Web Vitals", "UX", "Optimization"],
+    "author": {
+      "name": "Elena Rostova",
+      "role": "Web Performance Lead",
+      "initials": "ER"
+    },
+    "date": "2026-12-06",
+    "readTime": 5,
+    "featured": false,
+    "coverVariant": "wave-strata",
+    "content": [
+      "Users rarely notice a 15-millisecond improvement in a JavaScript micro-benchmark, yet they immediately feel a sluggish button press or a headline that jumps down the page after an image loads.",
+      "Focus on three outcomes first: show primary content quickly (LCP), reserve explicit aspect ratios for media so nothing shifts (CLS), and keep event handlers light so clicks respond within a single animation frame (INP).",
+      "Inline critical styles, avoid shipping heavy icon libraries for a handful of glyphs, and defer work that sits below the fold. On content-heavy sites like blogs, crisp local SVG artwork or properly sized AVIF images make an immediate difference.",
+      "Measure on mid-tier hardware and throttled connections—not just your development laptop. Performance budgets only work when they reflect how real readers experience the site."
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Practical CSS Grid Layouts Without Fragile Media Queries",
+    "slug": "practical-css-grid-layouts",
+    "excerpt": "Using repeat(auto-fill, minmax()), subgrid alignment, and container-aware spacing to build fluid card decks that adapt cleanly to any screen.",
+    "category": "CSS",
+    "tags": ["CSS Grid", "Responsive", "Layout"],
+    "author": {
+      "name": "Lucas Bernard",
+      "role": "Design Technologist",
+      "initials": "LB"
+    },
+    "date": "2026-12-01",
+    "readTime": 4,
+    "featured": false,
+    "coverVariant": "bauhaus-blocks",
+    "content": [
+      "Hard-coding breakpoint after breakpoint to switch a grid from four columns to three to two creates brittle stylesheets that break at awkward tablet widths.",
+      "A single CSS declaration—grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))—handles fluid wrapping automatically while keeping cards balanced and readable.",
+      "Wrap that minimum width inside min(300px, 100%) so tiny viewports never trigger horizontal overflow. Inside each card, use a flex column with margin-top: auto on the footer metadata so author rows line up neatly across siblings of varying title lengths.",
+      "Add container queries when a card needs to change its internal orientation based on the space available to it rather than the whole browser window."
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Keyboard-First Navigation and Accessible Modals in React",
+    "slug": "keyboard-navigation-accessible-modals",
+    "excerpt": "A concise checklist for semantic landmarks, visible focus rings, Escape handling, and screen-reader-friendly filter controls.",
+    "category": "Accessibility",
+    "tags": ["ARIA", "Keyboard", "React"],
+    "author": {
+      "name": "Priya Nair",
+      "role": "Accessibility Engineer",
+      "initials": "PN"
+    },
+    "date": "2026-11-26",
+    "readTime": 6,
+    "featured": false,
+    "coverVariant": "orbital-rings",
+    "content": [
+      "Accessibility is easiest to build right when you treat it as part of core interaction design rather than a last-minute audit. Start with native HTML elements: real buttons for toggles, anchors for navigation, and labeled inputs for search.",
+      "Never remove focus outlines without providing a crisp alternative using :focus-visible. Keyboard users rely on that visual cue to know exactly where they are on the page.",
+      "For filter pills and category selectors, communicate active state with aria-pressed so screen readers announce whether a filter is on or off. Pair dynamic search results with a polite aria-live status region so changes are announced calmly without interrupting typing.",
+      "When opening a reading modal, close it cleanly on Escape, lock background scroll while it is open, and restore focus to the triggering card when the reader returns to the grid."
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Building Predictable Search & Filter Experiences",
+    "slug": "predictable-search-filter-ux",
+    "excerpt": "From instant matching across multiple fields to helpful empty states, small details decide whether users trust your discovery controls.",
+    "category": "Design",
+    "tags": ["Search UX", "UI Systems", "Filtering"],
+    "author": {
+      "name": "Hannah Kim",
+      "role": "Senior UX Researcher",
+      "initials": "HK"
+    },
+    "date": "2026-11-20",
+    "readTime": 5,
+    "featured": false,
+    "coverVariant": "prism-lines",
+    "content": [
+      "Search and filtering are the quiet workhorses of any content library. When they behave predictably, readers feel in complete control; when they surprise users, people leave.",
+      "Normalize queries by trimming whitespace and matching case-insensitively across titles, excerpts, tags, categories, and author names. Show the live count of matching results right alongside the controls so the effect of every keystroke is unmistakable.",
+      "Combine filters with clear visual chips and always provide a one-click reset path. Nothing frustrates a reader faster than hitting zero results and having to manually undo three separate selections.",
+      "Consider adding a lightweight keyboard shortcut like '/' to jump straight to the search field, while respecting when focus is already inside an input or modal."
+    ]
+  },
+  {
+    "id": 7,
+    "title": "The Case for Boring, Self-Contained JSON Data Layers",
+    "slug": "self-contained-json-data-layers",
+    "excerpt": "When a static JSON dataset beats a headless CMS for documentation sites, personal essays, and fast frontend prototypes.",
+    "category": "Engineering",
+    "tags": ["JSON", "Architecture", "Tooling"],
+    "author": {
+      "name": "Devon Brooks",
+      "role": "Principal Software Engineer",
+      "initials": "DB"
+    },
+    "date": "2026-11-15",
+    "readTime": 4,
+    "featured": false,
+    "coverVariant": "ledger-bars",
+    "content": [
+      "Not every blog needs a GraphQL endpoint, webhook pipeline, and multi-region database on day one. For small publications and mini projects, a version-controlled JSON file is remarkably hard to beat.",
+      "Importing JSON directly gives you zero network latency, deterministic builds, instant diffing in pull requests, and complete offline reliability. Your UI stays decoupled because you can swap the import for a fetch call later without rewriting card or filter components.",
+      "Keep each record consistent: stable numeric or slug IDs, ISO-8601 dates for reliable sorting, explicit reading-time integers, and normalized category labels.",
+      "Start simple, verify the reading experience with realistic sample content, and only introduce backend complexity when editorial workflows genuinely demand it."
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Designing Dark Modes That Feel Crafted, Not Inverted",
+    "slug": "crafted-dark-mode-palettes",
+    "excerpt": "Why pure black backgrounds strain the eyes, how surface elevation replaces heavy shadows, and tuning accent saturation for night reading.",
+    "category": "CSS",
+    "tags": ["Color", "Dark Mode", "CSS Variables"],
+    "author": {
+      "name": "Sofia Alvarez",
+      "role": "Visual Designer",
+      "initials": "SA"
+    },
+    "date": "2026-11-08",
+    "readTime": 5,
+    "featured": false,
+    "coverVariant": "crescent-horizon",
+    "content": [
+      "Flipping white to pure #000000 and black to pure #ffffff creates harsh halation that tires readers' eyes within minutes. Great dark themes soften both ends of the contrast spectrum.",
+      "Use a deep warm charcoal or slate canvas for the base layer, then step slightly lighter for cards, drawers, and modals. In dark mode, subtle hairline borders and gentle tonal shifts communicate depth far more cleanly than drop shadows.",
+      "Desaturate accent colors by a few points so links and active pills stay legible without vibrating against dark surfaces. Define every token once as a CSS custom property under :root and override only the values under [data-theme='dark'].",
+      "Persist the reader's preference in localStorage while initializing from prefers-color-scheme on first visit so the interface respects system comfort settings out of the box."
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Trimming React Re-renders with Pure Functions and Memoization",
+    "slug": "trimming-react-rerenders",
+    "excerpt": "Knowing when useMemo genuinely pays off, avoiding inline object churn, and keeping client-side filtering snappy at hundreds of items.",
+    "category": "Performance",
+    "tags": ["React", "Optimization", "Filtering"],
+    "author": {
+      "name": "Arjun Mehta",
+      "role": "Frontend Engineer",
+      "initials": "AM"
+    },
+    "date": "2026-11-02",
+    "readTime": 6,
+    "featured": false,
+    "coverVariant": "concentric-grid",
+    "content": [
+      "Client-side filtering over dozens or even hundreds of blog posts is fast in modern JavaScript engines—often finishing in under a millisecond—provided you keep the computation pure and avoid unnecessary DOM work.",
+      "Extracting filter and sort logic into a clean helper function makes it trivial to wrap in useMemo keyed on searchQuery, activeCategory, activeTag, and sortBy. Unrelated state updates such as toggling the theme will skip re-filtering altogether.",
+      "Always pair list rendering with stable unique keys like post.id rather than array indices so React can preserve focus, scroll position, and CSS transitions as items enter and leave.",
+      "Before reaching for complex virtualization, profile your real interaction with the React DevTools flamegraph. Clean structure beats premature cleverness almost every time."
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Editorial Typography on the Web: Pairing Serifs and Sans",
+    "slug": "editorial-typography-pairing",
+    "excerpt": "How contrast in x-height, weight, and rhythm between display serifs and neutral UI sans-serifs brings warmth to technical writing.",
+    "category": "Design",
+    "tags": ["Typography", "Editorial", "Minimalism"],
+    "author": {
+      "name": "Maya Lin",
+      "role": "Staff Product Designer",
+      "initials": "ML"
+    },
+    "date": "2026-10-25",
+    "readTime": 5,
+    "featured": false,
+    "coverVariant": "editorial-arch",
+    "content": [
+      "Typography is responsible for more than ninety percent of a blog's personality. A thoughtful serif headline paired with a crisp geometric or neo-grotesque sans-serif instantly separates long-form ideas from compact metadata.",
+      "Let the serif carry headlines, pull quotes, and modal titles with slightly tight letter-spacing (-0.02em). Reserve the sans-serif for navigation, search fields, category badges, dates, and reading times where tabular clarity wins.",
+      "Always specify reliable system fallbacks—such as Georgia or Iowan Old Style for serif, and the native UI sans stack for body text—so the layout stays balanced even on offline or restricted networks.",
+      "Test your scale with both short two-word titles and long wrapped headlines. Balanced line lengths and harmonious font weights make every card in the grid feel intentionally art-directed."
+    ]
+  }
+]
